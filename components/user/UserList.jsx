@@ -5,18 +5,28 @@ const UserList = () => {
     const [users, setUsers] = useState(
         []
     )
-    const handleGetUsers = async () => {
-        try{
-            const response = await fetch('https://dummyjson.com/users')
-        const data = await response.json()
-        setUsers(data.users)
-        console.log(data.users)
-        } catch (error) {
-            console.log(error)
-        }
-    }
     useEffect(() => {
-        handleGetUsers()
+        let ignore = false
+        fetch('https://dummyjson.com/users')
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Failed to load users: ${response.status}`)
+                }
+                return response.json()
+            })
+            .then((data) => {
+                if (!ignore) {
+                    setUsers(data.users)
+                }
+            })
+            .catch((error) => {
+                if (!ignore) {
+                    console.error(error)
+                }
+            })
+        return () => {
+            ignore = true
+        }
     }, [])
     return (
         <div>

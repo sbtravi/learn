@@ -5,12 +5,12 @@ import { io } from 'socket.io-client';
 const Chat = () => {
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState([]);
-  const [socket, setSocket] = useState(null);
+  const socketRef = useRef(null);
   const [typingUsers, setTypingUsers] = useState([]);
   const isTypingRef = useRef(false);
   useEffect(() => {
     const newSocket = io('http://localhost:5000');
-    setSocket(newSocket);
+    socketRef.current = newSocket;
     newSocket.on('connect', () => {});
     newSocket.on('receive_message', message => {
       setMessages(prev => [...prev, message]);
@@ -26,10 +26,14 @@ const Chat = () => {
       setTypingUsers(prev => prev.filter(id => id !== user));
     });
     return () => {
+      if (socketRef.current === newSocket) {
+        socketRef.current = null;
+      }
       newSocket.disconnect();
     };
   }, []);
   const handleSendMessage = () => {
+    const socket = socketRef.current;
     if (message.trim() && socket) {
       socket.emit('send_message', message);
       socket.emit('stop_typing');
@@ -38,6 +42,7 @@ const Chat = () => {
     }
   };
   const handleTyping = isTyping => {
+    const socket = socketRef.current;
     if (!socket || isTypingRef.current === isTyping) return;
     isTypingRef.current = isTyping;
     if (isTyping) {
