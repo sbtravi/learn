@@ -8,6 +8,10 @@ const backupDirectory = path.resolve(".pages-api-backup");
 function run(command, args) {
   const result = spawnSync(command, args, {
     stdio: "inherit",
+    env: {
+      ...process.env,
+      PAGES_BUILD: "1",
+    },
   });
 
   if (result.status !== 0) {
