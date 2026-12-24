@@ -1,10 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath: "/learn",
-  assetPrefix: "/learn/",
-  trailingSlash: true,
   images: {
     unoptimized: true,
   },
