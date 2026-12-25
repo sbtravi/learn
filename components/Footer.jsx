@@ -1,9 +1,16 @@
-import React from 'react'
+import Link from 'next/link';
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <div>Footer</div>
-  )
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <span>© {new Date().getFullYear()} Northstar</span>
+        <nav className="footer-links" aria-label="Footer navigation">
+          <Link href="/about">About</Link>
+          <Link href="/career">Careers</Link>
+          <Link href="/chat">Community</Link>
+        </nav>
+      </div>
+    </footer>
+  );
 }
-
-export default Footer

@@ -1,16 +1,15 @@
-'use client'
-import React from 'react'
-import UserList from '@/components/user/UserList'
-import { Suspense } from 'react'
-import Loader from '@/shared/loader'
-const Card = () => {
-  return (
-    <div style={{ backgroundColor: 'lightgray', padding: '20px', borderRadius: '10px', width: '300px', height: '300px', overflowY: 'scroll' }}>
-       <Suspense fallback={<Loader />}>
-        <UserList />
-       </Suspense>
-    </div>
-  )
-}
+'use client';
+import UserList from '@/components/user/UserList';
+import { Suspense } from 'react';
+import Loader from '@/shared/loader';
+import { Card as CardSurface } from '@/components/ui/card';
 
-export default Card
+export default function Card() {
+  return (
+    <CardSurface className="people-card" style={{maxHeight:'420px',overflowY:'auto',padding:'16px'}}>
+      <Suspense fallback={<Loader />}>
+        <UserList />
+      </Suspense>
+    </CardSurface>
+  );
+}
