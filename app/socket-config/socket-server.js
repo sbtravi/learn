@@ -19,13 +19,29 @@ io.on('connection', socket => {
   socket.on('disconnect', () => {
     socket.broadcast.emit('user_stop_typing', socket.id);
   });
-  socket.on("send_message", message => {
-    console.warn('Received message:', message);
+  socket.on("send_message", (payload, acknowledge) => {
+    const text = typeof payload === 'string'
+      ? payload.trim()
+      : typeof payload?.text === 'string'
+        ? payload.text.trim()
+        : '';
+    if (!text) {
+      acknowledge?.({ ok: false, error: 'Message cannot be empty.' });
+      return;
+    }
 
-    // Broadcast the message to all connected clients
+    const message = {
+      id: payload && typeof payload === 'object' && typeof payload.id === 'string'
+        ? payload.id
+        : `${Date.now()}-${socket.id}`,
+      text,
+      senderId: socket.id,
+    };
     io.emit("receive_message", message);
+    acknowledge?.({ ok: true, message });
   });
 });
-httpServer.listen(5000, () => {
-  console.warn('Socket server is running on port 5000');
+const port = Number(process.env.CHAT_PORT || 5000);
+httpServer.listen(port, () => {
+  console.warn(`Socket server is running on port ${port}`);
 });
