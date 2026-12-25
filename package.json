@@ -9,6 +9,9 @@
     "dev": "next dev --webpack",
     "build": "next build",
     "build:pages": "node scripts/build-pages.mjs",
+    "build:worker": "opennextjs-cloudflare build",
+    "preview:worker": "opennextjs-cloudflare preview",
+    "deploy:worker": "opennextjs-cloudflare deploy",
     "start": "next start",
     "lint": "eslint"
   },
@@ -28,11 +31,13 @@
   },
   "devDependencies": {
     "@babel/parser": "^8.1.9",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/turbopack": "^4.3.3",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "rollup-plugin-visualizer": "^7.3.0",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "wrangler": "^4.177.0"
   }
 }

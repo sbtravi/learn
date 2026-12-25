@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+const isPagesBuild = process.env.PAGES_BUILD === "1";
 
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath: "/learn",
-  assetPrefix: "/learn/",
+  ...(isPagesBuild
+    ? {
+        output: "export",
+        basePath: "/learn",
+        assetPrefix: "/learn/",
+      }
+    : {}),
   trailingSlash: true,
   images: {
     unoptimized: true,
@@ -22,3 +29,7 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+if (process.env.NODE_ENV === "development" && !isPagesBuild) {
+  initOpenNextCloudflareForDev();
+}

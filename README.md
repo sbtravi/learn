@@ -34,3 +34,25 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 This project exports a static Next.js site to `out/`. GitHub Actions builds and deploys it to GitHub Pages whenever changes are pushed to `main`.
 
 In the repository settings, enable GitHub Pages with **GitHub Actions** as the source.
+
+## Deploy the app to Cloudflare Workers with OpenNext
+
+The GitHub Pages deployment remains a separate static site. To deploy the server-rendered app and route handlers to Cloudflare Workers, connect this repository to a Workers project configured for OpenNext.
+
+Configure the Cloudflare Worker build settings with:
+
+- Build command: `npm run build:worker`
+- Deploy command: `npm run deploy:worker`
+- Preview command: `npm run preview:worker`
+
+Keep the Pages workflow unchanged. Its `build:pages` command enables static-export settings and removes API routes for that build; the OpenNext build uses the normal server output.
+
+Set these Worker variables and secrets before using authentication or database routes:
+
+- `MONGODB_URI`
+- `AUTH_SECRET`
+- `AUTH_GOOGLE_ID`
+- `AUTH_GOOGLE_SECRET`
+- `AUTH_TRUST_HOST=true`
+
+The chat page currently connects to `http://localhost:5000`. Its separate Socket.IO server must be hosted at a public address and the client connection updated before chat can work in production.
