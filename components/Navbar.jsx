@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import styled  from 'styled-components';
+import { Button } from '@/components/ui/button';
+
 export default function Navbar({ active = "" }) {
-  const links = [['/','Home'], ['/about','About'], ['/career','Careers'], ['/chat','Community'], ['/cart','Cart']];
+  const links = [['/','Home'], ['/about','About'], ['/career','Careers'], ['/chat','Community']];
   const renderLinks = (className) => links.map(([href, label]) => (
     <Link
       key={href}
@@ -12,15 +13,6 @@ export default function Navbar({ active = "" }) {
       {label}
     </Link>
   ));
-const Button = styled.button`
-  background-color: #131313;
-  color: white;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: background-color 0.3s;
-`
 
   return (
     <header className="site-header">

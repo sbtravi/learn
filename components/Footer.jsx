@@ -1,26 +1,14 @@
 import Link from 'next/link';
 
-const defaultLinks = [
-  { href: '/about', label: 'About' },
-  { href: '/career', label: 'Careers' },
-  { href: '/chat', label: 'Community' },
-];
-
-export default function Footer({
-  brand = 'Northstar',
-  links = defaultLinks,
-  backgroundColor,
-  textColor,
-  linkColor,
-}) {
+export default function Footer() {
   return (
-    <footer className="site-footer" style={{ backgroundColor }}>
-      <div className="footer-inner" style={{ color: textColor }}>
-        <span>© {new Date().getFullYear()} {brand}</span>
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <span>© {new Date().getFullYear()} Northstar</span>
         <nav className="footer-links" aria-label="Footer navigation">
-          {links.map(({ href, label }) => (
-            <Link key={href} href={href} style={{ color: linkColor }}>{label}</Link>
-          ))}
+          <Link href="/about">About</Link>
+          <Link href="/career">Careers</Link>
+          <Link href="/chat">Community</Link>
         </nav>
       </div>
     </footer>
