@@ -16,7 +16,7 @@ const Chat = () => {
   const [typingUsers, setTypingUsers] = useState([]);
   const isTypingRef = useRef(false);
   useEffect(() => {
-    const newSocket = io('http://localhost:5000');
+    const newSocket = io(process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:5000');
     socketRef.current = newSocket;
     newSocket.on('connect', () => {
       setConnectionState('connected');

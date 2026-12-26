@@ -3,7 +3,7 @@ import { Server } from 'socket.io';
 const httpServer = createServer();
 const io = new Server(httpServer, {
   cors: {
-    origin: '*'
+   origin: process.env.FRONTEND_ORIGIN || 'http://localhost:3000'
   }
 });
 io.on('connection', socket => {
@@ -41,7 +41,7 @@ io.on('connection', socket => {
     acknowledge?.({ ok: true, message });
   });
 });
-const port = Number(process.env.CHAT_PORT || 5000);
-httpServer.listen(port, () => {
+const port = Number(process.env.PORT || process.env.CHAT_PORT || 5000);
+httpServer.listen(port, '0.0.0.0', () => {
   console.warn(`Socket server is running on port ${port}`);
 });
