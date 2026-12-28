@@ -15,7 +15,10 @@
     "start": "next start",
     "lint": "eslint",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "prepare": "husky",
+    "test" : "node --test "
+
   },
   "dependencies": {
     "@next/bundle-analyzer": "^16.5.3",
@@ -49,6 +52,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "eslint-plugin-storybook": "^11.1.0",
+    "husky": "^9.1.7",
     "playwright": "latest",
     "rollup-plugin-visualizer": "^7.3.0",
     "storybook": "^11.1.0",
