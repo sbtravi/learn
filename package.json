@@ -17,11 +17,12 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "prepare": "husky",
-    "test" : "node --test "
-
+    "test": "node --test "
   },
   "dependencies": {
+    "@apollo/server": "^6.0.1",
     "@next/bundle-analyzer": "^16.5.3",
+    "graphql": "^17.1.0",
     "mobx": "^7.1.8",
     "mobx-react-lite": "^5.1.4",
     "mongoose": "^9.13.6",

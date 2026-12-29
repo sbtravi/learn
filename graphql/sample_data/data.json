@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1",
+    "name": "Rahul",
+    "age": 21,
+    "city": "Ahmedabad",
+    "address": "Navrangpura"
+  },
+  {
+    "id": "2",
+    "name": "Priya",
+    "age": 22,
+    "city": "Surat",
+    "address": "Adajan"
+  },
+  {
+    "id": "3",
+    "name": "Amit",
+    "age": 20,
+    "city": "Vadodara",
+    "address": "Alkapuri"
+  }
+]
