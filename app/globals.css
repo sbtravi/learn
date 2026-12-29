@@ -99,30 +99,39 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .nav-link.active::after { transform: scaleX(1); }
 .nav-actions { display: flex; align-items: center; gap: 8px; }
 .mobile-menu { display: none; }
-.icon-button, .button { border: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: var(--radius-md); padding: 0 16px; font-weight: 500; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease; }
+.icon-button, .button { border: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius-md); padding: 0 14px; font-weight: 600; cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease; }
+.button {
+  border: 1px solid color-mix(in srgb, var(--border) 82%, white);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.2;
+  backdrop-filter: blur(8px) saturate(112%);
+  -webkit-backdrop-filter: blur(8px) saturate(112%);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--foreground) 8%, transparent), inset 0 1px 0 color-mix(in srgb, white 48%, transparent);
+}
 .icon-button { width: 44px; padding: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
 .icon-button svg { width: 18px; }
-.button-primary { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 10%, transparent); }
-.button-primary:not(:disabled):not([aria-disabled="true"]):hover { background: var(--primary-hover); }
-.button-secondary { background: var(--secondary); color: var(--secondary-foreground); }
-.button-secondary:not(:disabled):not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--secondary) 78%, var(--border)); }
-.button-outline { background: var(--background); color: var(--foreground); border: 1px solid var(--input); box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 10%, transparent); }
-.button-outline:not(:disabled):not([aria-disabled="true"]):hover { background: var(--accent); color: var(--accent-foreground); }
-.button-danger { background: var(--destructive); color: var(--destructive-foreground); }
-.button-danger:not(:disabled):not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--destructive) 84%, var(--foreground)); }
-.button-ghost { background: transparent; color: var(--foreground); }
-.button-ghost:not(:disabled):not([aria-disabled="true"]):hover { background: var(--accent); color: var(--accent-foreground); }
-.button-link { min-height: 0; padding: 0; color: var(--primary); background: transparent; text-underline-offset: 4px; text-decoration: underline; }
+.button-primary { background: var(--primary); color: var(--primary-foreground); border-color: color-mix(in srgb, var(--primary) 82%, white); }
+.button-primary:not(:disabled):not([aria-disabled="true"]):hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+.button-secondary { background: var(--secondary); color: var(--secondary-foreground); border-color: color-mix(in srgb, var(--secondary) 72%, var(--border)); }
+.button-secondary:not(:disabled):not([aria-disabled="true"]):hover { background: var(--accent); border-color: color-mix(in srgb, var(--accent) 72%, var(--border)); }
+.button-outline { background: color-mix(in srgb, var(--surface) 96%, transparent); color: var(--foreground); border-color: var(--border); }
+.button-outline:not(:disabled):not([aria-disabled="true"]):hover { background: var(--accent); color: var(--accent-foreground); border-color: color-mix(in srgb, var(--accent) 72%, var(--border)); }
+.button-danger { background: var(--destructive); color: var(--destructive-foreground); border-color: color-mix(in srgb, var(--destructive) 82%, white); }
+.button-danger:not(:disabled):not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--destructive) 86%, black); border-color: color-mix(in srgb, var(--destructive) 86%, black); }
+.button-ghost { background: transparent; color: var(--foreground); border-color: transparent; box-shadow: none; }
+.button-ghost:not(:disabled):not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--accent) 72%, transparent); color: var(--accent-foreground); }
+.button-link { min-height: 32px; padding: 0 4px; border: 0; color: var(--primary); background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; text-underline-offset: 4px; text-decoration: underline; }
 .button-link:not(:disabled):not([aria-disabled="true"]):hover { color: var(--primary-hover); }
-.button-sm { min-height: 36px; border-radius: 8px; padding: 0 12px; font-size: 13px; }
+.button-sm { min-height: 36px; padding: 0 12px; font-size: 14px; }
 .button-icon { width: 44px; padding: 0; }
-.button:active { transform: none; }
+.button:not(:disabled):not([aria-disabled="true"]):active { box-shadow: inset 0 1px 2px color-mix(in srgb, var(--foreground) 18%, transparent); }
 .button:focus-visible, .mobile-menu-trigger:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
-.button:disabled, .button[aria-disabled="true"] { cursor: not-allowed; opacity: .55; transform: none; box-shadow: none; }
+.button:disabled, .button[aria-disabled="true"] { cursor: not-allowed; opacity: .58; box-shadow: none; }
 .button[aria-disabled="true"] { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .button { transition: none; }
-  .button-primary:not(:disabled):not([aria-disabled="true"]):hover { transform: none; }
 }
 .mobile-menu-trigger { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--border); border-radius: 10px; padding: 0 12px; background: var(--surface); color: var(--foreground); font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
 .mobile-menu-trigger::-webkit-details-marker { display: none; }
@@ -268,8 +277,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .cart-unit-price { color: var(--muted-foreground); font-size: 13px; }
 .cart-line-total { font-size: 16px; }
 .cart-item-controls { grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: 18px; align-self: start; }
-.cart-quantity { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.cart-quantity-button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 7px; background: transparent; color: var(--foreground); font-size: 21px; line-height: 1; cursor: pointer; }
+.cart-quantity { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.cart-quantity-button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--foreground); font-size: 21px; line-height: 1; cursor: pointer; }
 .cart-quantity-button:hover:not(:disabled) { background: var(--secondary); }
 .cart-quantity-button:disabled { color: var(--muted-foreground); cursor: not-allowed; opacity: .55; }
 .cart-quantity-value { min-width: 28px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
